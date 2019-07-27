@@ -71,15 +71,7 @@ await bot.sendAnimEvent('JumpStart');
 ```
 
 ## Browser
-Use `bot.browser` to access methods associated with the browser.
-
-### .sendCustomPacket(targetSystem, data)
-Simulates sending a custom packet from embedded browser.
-* `targetSystem` - String. Should represent one of the systems in your gamemode.
-* `data` - A serializable object with the information you want to be sent to the gamemode.
-```js
-await bot.browser.sendCustomPacket('MyAwesomeSystem', { someData: '123' });
-```
+Use `bot.browser` to access events and methods associated with the browser.
 
 ### Event: 'customPacket'
 Catches incoming custom packets (generated on the backend).
@@ -91,5 +83,13 @@ bot.browser.on('customPacket', async (targetSystem, data) => {
     bot.browser.sendCustomPacket('EchoResponse', data);
   }
 })
+```
+
+### .sendCustomPacket(targetSystem, data)
+Simulates sending a custom packet from embedded browser.
+* `targetSystem` - String. Should represent one of the systems in your gamemode.
+* `data` - A serializable object with the information you want to be sent to the gamemode.
+```js
+await bot.browser.sendCustomPacket('MyAwesomeSystem', { someData: '123' });
 ```
 

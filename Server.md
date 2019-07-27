@@ -81,3 +81,14 @@ server.on('userCustomPacket', async (user, targetSystem, data) => {
   }
 }
 ```
+### .kill()
+Drops connections with server and master server. The server will be removed from the server list in a few seconds.
+```js
+server.kill();
+```
+
+### .createBot()
+Creates bot i.e. a dummy user. Bots disconnect when gamemode is disconnected.
+```js
+let bot = await server.createBot();
+```

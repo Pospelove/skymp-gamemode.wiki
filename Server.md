@@ -1,4 +1,3 @@
-## Server
 ### Constructor: Server(options)
 Starts attempt to launch the remote SkyMP server.
 ```js

@@ -24,6 +24,12 @@ let server = new Server({
 });
 ```
 
+### Property: 'maxPlayers'
+Limit of a number of users including bots.
+```js
+let maxPlayers = await server.maxPlayers;
+```
+
 ### Event: 'init'
 Emitted when the server has been started.
 ```js

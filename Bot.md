@@ -21,7 +21,7 @@ bot.on('spawn', async (pos, angleZ, cellOrWorld) => {
 });
 ```
 
-## Event: 'despawn'
+### Event: 'despawn'
 Emitted when `Bot` sees self despawn (exiting to main menu).
 ```js
 bot.on('despawn', async () => {
@@ -29,7 +29,7 @@ bot.on('despawn', async () => {
 });
 ```
 
-## .getWorldState()
+### .getWorldState()
 Dumps state of the world seen by `Bot`.
 ```js
 let state = await bot.getWorldState();
@@ -47,3 +47,49 @@ console.log(state);
 }
 */
 ```
+
+### .sendLook(newLook)
+Sends a new look. The server may ignore it if `Bot` is not in the character creation menu.
+* `newLook` - An instance of `Look`.
+```js
+await bot.sendLook(new Look('Nord', 'Male'));
+```
+
+### .sendMovement(newMovement)
+Sends movement.
+* `newMovement` - An instance of `Movement`.
+```js
+let pos = [x, y, z];
+await bot.sendMovement(new Movement(pos));
+```
+
+### .sendAnimEvent(animEvent)
+* `animEvent` - String.
+Sends an [animation event](https://www.creationkit.com/index.php?title=SendAnimationEvent_-_Debug).
+```js
+await bot.sendAnimEvent('JumpStart');
+```
+
+## Browser
+Use `bot.browser` to access methods associated with the browser.
+
+### .sendCustomPacket(targetSystem, data)
+Simulates sending a custom packet from embedded browser.
+* `targetSystem` - String. Should represent one of the systems in your gamemode.
+* `data` - A serializable object with the information you want to be sent to the gamemode.
+```js
+await bot.browser.sendCustomPacket('MyAwesomeSystem', { someData: '123' });
+```
+
+### Event: 'customPacket'
+Catches incoming custom packets (generated on the backend).
+* `targetSystem` - String. Should represent one of the systems in your gamemode.
+* `data` - Object with data from the gamemode.
+```js
+bot.browser.on('customPacket', async (targetSystem, data) => {
+  if (targetSystem === 'Echo') {
+    bot.browser.sendCustomPacket('EchoResponse', data);
+  }
+})
+```
+

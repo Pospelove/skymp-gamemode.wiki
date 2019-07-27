@@ -13,6 +13,10 @@ console.log(user.id); // no await
 Attached [Actor](https://github.com/Pospelove/skymp-gamemode/wiki/User) or `null`.
 ```js
 let actor = await user.actor;
+if (actor) {
+  await actor.disable();
+  await user.setActor(null);
+}
 ```
 
 ### .showBrowserWindow(window)

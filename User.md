@@ -4,9 +4,15 @@ await someUser.showBrowserWindow(someWindow);
 ```
 
 ### Property: 'id'
-Read-only string property representing the unique id of the `User`.
+String property representing the unique id of the `User`.
 ```js
-console.log(user.id);
+console.log(user.id); // no await
+```
+
+### Property: 'actor'
+Attached [Actor](https://github.com/Pospelove/skymp-gamemode/wiki/User) or `null`.
+```js
+let actor = await user.actor;
 ```
 
 ### .showBrowserWindow(window)

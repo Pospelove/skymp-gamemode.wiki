@@ -12,7 +12,7 @@ let mov = new Movement([3129, -2999, -240], 75.0);
 
 ### Constructor: Movement(options)
 ```js
-let movement = new Movement({
+let mov = new Movement({
   pos: [0.0, 0.0, 0.0],
   angleZ: 180.0,
   angleHeadDirection: 0.0,

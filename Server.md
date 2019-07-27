@@ -31,19 +31,11 @@ let maxPlayers = await server.maxPlayers;
 ```
 
 ### Event: 'init'
-Emitted when the server has been started.
+Emitted when the server succeeded or failed to start.
+* `errorS` - `null` or string containing details of the error.
 ```js
-server.on('init', () => {
-  console.log('Server init');
-});
-```
-
-### Event: 'initError'
-Emitted when the server failed to start.
-* `errorString` - A string containing details of the error.
-```js
-server.on('initError', (errorString) => {
-  console.error('Init error:', errorString);
+server.on('init', (error) => {
+  console.error('Init error:', error);
 });
 ```
 

@@ -39,7 +39,7 @@ if (isEnabled === true) {
 }
 ```
 
-### Proprty: 'user'
+### Property: 'user'
 See [User](https://github.com/Pospelove/skymp-gamemode/wiki/User). Can be [Bot](https://github.com/Pospelove/skymp-gamemode/wiki/Bot) rather than a normal user.
 ```js
 let user = await actor.user;

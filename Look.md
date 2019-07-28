@@ -24,7 +24,7 @@ let look = new Look({
   presets: [],
   tints: [{
     textureId: 1, // From 0 to 255
-    color: [0, 0, 0], // RGV
+    color: [0, 0, 0], // RGB
     alpha: 0.5, // From 0.0 to 1.0
     type: 1, // UInt32
   }]

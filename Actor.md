@@ -97,3 +97,9 @@ await someActor.disable();
 ```js
 await someActor.setLook(new Look('Khajiit', 'Male'));
 ```
+
+### .showRaceMenu()
+Shows the character creation menu.
+```js
+await someActor.showRaceMenu();
+```

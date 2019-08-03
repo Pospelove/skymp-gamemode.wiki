@@ -29,6 +29,24 @@ bot.on('despawn', async () => {
 });
 ```
 
+### Event: 'teleport'
+Emitted when an attached actor is teleported via `setPos`.
+* `pos` - An array representing XYZ coordinates.
+```js
+bot.on('teleport', async (pos) => {
+  console.log('My new pos is', pos);
+});
+```
+
+### Event: 'rotate'
+Emitted when an attached actor is rotated via `setAngle`.
+* `angleZ` - A number representing Z-Angle.
+```js
+bot.on('rotate', async (angleZ) => {
+  console.log('My new angle is', angleZ);
+});
+```
+
 ### .getWorldState()
 Dumps state of the world seen by `Bot`.
 ```js

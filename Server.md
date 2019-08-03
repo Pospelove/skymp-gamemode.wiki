@@ -66,7 +66,7 @@ server.on('userExit', async user => {
 ```
 
 ### Event: 'userCustomPacket'
-Emitted when `User`'s leaves the game.
+Emitted when `User`'s browser sends a custom packet.
 * `user` - An instance of `User`.
 * `targetSystem` - A string from client. Should represent one of the systems in your gamemode.
 * `data` - An object from client containing "body" of the packet.
@@ -79,6 +79,16 @@ server.on('userCustomPacket', async (user, targetSystem, data) => {
   }
 }
 ```
+
+### Event: 'raceMenuExit'
+Emitted when character creation is finished.
+* `actor` - An instance of `Actor`.
+```js
+server.on('raceMenuExit', async (actor) => {
+    // ...
+});
+```
+
 ### .kill()
 Drops connections with server and master server. The server will be removed from the server list in a few seconds.
 ```js
